@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>เป็นแฟนกันม๊ายย</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Itim&family=Prompt:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: 'Prompt', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(-45deg,#ffd6e8,#fff1cc,#ffe6f0,#fff8e1);
+      background-size: 400% 400%;
+      animation: bgMove 15s ease infinite;
+      overflow: hidden;
+    }
+
+    @keyframes bgMove {
+      0% {background-position:0% 50%}
+      50% {background-position:100% 50%}
+      100% {background-position:0% 50%}
+    }
+
+    .card {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      padding: 30px 25px;
+      width: 90%;
+      max-width: 380px;
+      text-align: center;
+      animation: slideUp 1s ease forwards;
+      position: relative;
+    }
+
+    @keyframes slideUp {
+      from {opacity:0; transform:translateY(40px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+
+    h1 {
+      font-family: 'Itim', cursive;
+      color: #e26a9c;
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #555;
+      font-size: 15px;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+
+    .btns {
+      position: relative;
+      height: 120px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 22px;
+      font-size: 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: 'Prompt', sans-serif;
+      position: absolute;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    button:hover {
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    .yes {
+      background: #ff8fb1;
+      color: white;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+    }
+
+    .no {
+      background: #e0e0e0;
+      color: #555;
+      left: 20%;
+      top: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>คบกันมั้ยยย</h1>
+    <p>
+      เราชอบเธอมานานแล้ว
+      เป็นแฟนกับเราไหม
+    </p>
+
+    <div class="btns">
+      <button class="yes" onclick="yesClick()">เป็นนนน 💗</button>
+      <button class="no" id="noBtn">ไม่เป็น </button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+
+    function moveButton() {
+      const card = document.querySelector(".card");
+      const cardRect = card.getBoundingClientRect();
+
+      const maxX = cardRect.width - noBtn.offsetWidth;
+      const maxY = cardRect.height - noBtn.offsetHeight - 100;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseenter", moveButton);
+    noBtn.addEventListener("touchstart", moveButton);
+
+    function yesClick() {
+      document.body.innerHTML = `
+        <div style="
+          min-height:100vh;
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          flex-direction:column;
+          background:linear-gradient(135deg,#ffe6f0,#fff6e5);
+          font-family:'Prompt',sans-serif;
+          text-align:center;">
+          <h1 style="font-family:'Itim',cursive;color:#e26a9c;font-size:32px;">
+            เย้! 💗
+          </h1>
+          <p style="color:#555;font-size:16px;">
+            ขอบคุณนะ
+            ต่อจากนี้เราจะตั้งใจรักเธอเองงง 🤍
+          </p>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
